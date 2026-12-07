@@ -1,0 +1,660 @@
+<mxfile host="app.diagrams.net" agent="Claude Code" pages="7">
+  <diagram id="p1" name="1 - Arquitetura">
+    <mxGraphModel dx="1873" dy="1116" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lpy" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f9ff;strokeColor=#6c8ebf;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;" value="agent-runtime-python  (Python 3.12 · LangGraph · MLflow)" vertex="1">
+          <mxGeometry height="470" width="620" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ljv" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fff5;strokeColor=#82b366;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;" value="core-java  (Spring Boot 4 · Java 25 · Clean Architecture)" vertex="1">
+          <mxGeometry height="470" width="620" x="940" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="1. LangGraph&lt;br&gt;workflow.py · GraphState" vertex="1">
+          <mxGeometry height="70" width="240" x="80" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mcpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="2. CoreMcpClient&lt;br&gt;mcp_client.py · SSE" vertex="1">
+          <mxGeometry height="70" width="240" x="80" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="rev" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="3. LlmReviewer&lt;br&gt;llm.py · LiteLLM → Ollama" vertex="1">
+          <mxGeometry height="70" width="240" x="400" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="prm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="Prompts + mascaramento&lt;br&gt;prompts/ · masking.py" vertex="1">
+          <mxGeometry height="70" width="240" x="400" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ret" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="4. PolicyRetriever (chamado no reflect)&lt;br&gt;retrieval/ · RAG top-3" vertex="1">
+          <mxGeometry height="70" width="240" x="400" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="evl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="Evals (MLflow evaluate)&lt;br&gt;executa o grafo via predict_fn" vertex="1">
+          <mxGeometry height="70" width="240" x="80" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="mcps" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="MCP Server (SSE)&lt;br&gt;/sse · /mcp/message" vertex="1">
+          <mxGeometry height="70" width="240" x="1000" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tools" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="AccountMcpTools&lt;br&gt;4 tools @Tool" vertex="1">
+          <mxGeometry height="70" width="240" x="1000" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="uc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="EvaluateTransactionFraudUseCase&lt;br&gt;regras determinísticas" vertex="1">
+          <mxGeometry height="70" width="240" x="1000" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="gw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="AccountGateway&lt;br&gt;InMemory · cenários fixos (POC)" vertex="1">
+          <mxGeometry height="70" width="240" x="1280" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="infra" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#999999;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;" value="Infraestrutura local" vertex="1">
+          <mxGeometry height="300" width="1520" x="40" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="olm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="Ollama :11434 · LLM e embeddings&lt;br&gt;qwen3.5:4b · nomic-embed-text" vertex="1">
+          <mxGeometry height="70" width="280" x="80" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="chr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="ChromaDB  chroma_db/&lt;br&gt;Índice das políticas" vertex="1">
+          <mxGeometry height="70" width="260" x="420" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="doc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="docs/politicas/*.md&lt;br&gt;4 políticas fictícias" vertex="1">
+          <mxGeometry height="70" width="260" x="790" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="mdb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="mlflow.db&lt;br&gt;tracing + checkpoints HITL" vertex="1">
+          <mxGeometry height="70" width="280" x="1120" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="dck" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;dashed=1;" value="Docker Compose (opcional)&lt;br&gt;Postgres + LiteLLM proxy :4000 (UI)" vertex="1">
+          <mxGeometry height="60" width="1320" x="80" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="wf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="mcpc" value="coleta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="mcpc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="mcps" value="MCP via SSE">
+          <mxGeometry relative="1" x="0.1977" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="320" y="310" />
+              <mxPoint x="750" y="310" />
+              <mxPoint x="750" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="mcps" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="tools" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="tools" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="uc" value="evaluate_transaction_fraud">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="uc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="gw" value="lê status e histórico">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="wf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="rev" value="reflexão">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="rev" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;" target="prm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="ret" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="chr" value="consulta">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="530" />
+              <mxPoint x="550" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="doc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="chr" value="indexação">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p2" name="2 - Grafo passo a passo">
+    <mxGraphModel dx="1873" dy="1116" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="START" vertex="1">
+          <mxGeometry height="40" width="200" x="220" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="1. analyze&lt;br&gt;registra a transação; needs_more_data = True" vertex="1">
+          <mxGeometry height="60" width="240" x="200" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="2. execute_mcp_tools&lt;br&gt;get_account_status · get_account_history" vertex="1">
+          <mxGeometry height="60" width="240" x="200" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="3. reflect_verdict&lt;br&gt;regra Java + RAG + LLM + guardrail" vertex="1">
+          <mxGeometry height="60" width="240" x="200" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="needs_more_data?" vertex="1">
+          <mxGeometry height="90" width="240" x="200" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="verdict.action?" vertex="1">
+          <mxGeometry height="90" width="240" x="200" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="4. execute_preventive_block&lt;br&gt;MCP → core-java" vertex="1">
+          <mxGeometry height="60" width="240" x="630" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="block_error?" vertex="1">
+          <mxGeometry height="90" width="180" x="920" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;" value="5. human_review&lt;br&gt;interrupt() · aguarda decisão" vertex="1">
+          <mxGeometry height="60" width="240" x="200" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="end_a" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="END" vertex="1">
+          <mxGeometry height="40" width="110" x="40" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="end_h" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="END" vertex="1">
+          <mxGeometry height="40" width="240" x="200" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="end_b" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="END" vertex="1">
+          <mxGeometry height="40" width="110" x="1190" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="n1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="n1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="n2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="n2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="n3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="d1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="n2" value="sim: iteração &amp;lt; 3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="425" />
+              <mxPoint x="510" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="1" source="d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="d2" value="não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="n4" value="BLOCK_PREVENTIVE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="n5" value="ESCALATE_HITL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="end_a" value="ALLOW">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" edge="1" parent="1" source="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="d3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" edge="1" parent="1" source="d3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="n5" value="sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" edge="1" parent="1" source="d3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="end_b" value="não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" edge="1" parent="1" source="n5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="end_h" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;align=left;verticalAlign=middle;" value="Controles do grafo&lt;br&gt;• max_iterations = 3 no ciclo de coleta&lt;br&gt;• recursion_limit = 25 na execução&lt;br&gt;• interrupt() pausa e Command(resume=...) retoma&lt;br&gt;• checkpoints em AsyncSqliteSaver (mlflow.db)" vertex="1">
+          <mxGeometry height="170" width="460" x="640" y="200" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p3" name="3 - Reflexão: regra + RAG + LLM + guardrail">
+    <mxGraphModel dx="1873" dy="1116" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="reflect_verdict(state)" vertex="1">
+          <mxGeometry height="40" width="240" x="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="q1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="account_status é None?" vertex="1">
+          <mxGeometry height="90" width="240" x="200" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="q2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="iteration &amp;lt; max?" vertex="1">
+          <mxGeometry height="90" width="220" x="560" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="needs_more_data = True&lt;br&gt;→ volta às tools" vertex="1">
+          <mxGeometry height="60" width="240" x="880" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;" value="ESCALATE_HITL&lt;br&gt;&#39;dados insuficientes&#39;" vertex="1">
+          <mxGeometry height="60" width="240" x="880" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="det" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="evaluate_transaction_fraud&lt;br&gt;(MCP → regra do core-java)" vertex="1">
+          <mxGeometry height="60" width="240" x="200" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="q3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="reviewer configurado?" vertex="1">
+          <mxGeometry height="90" width="240" x="200" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="nrv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="veredito = regra&lt;br&gt;do core-java" vertex="1">
+          <mxGeometry height="60" width="200" x="1000" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="rag" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="RAG top-3&lt;br&gt;(falha → segue sem contexto)" vertex="1">
+          <mxGeometry height="60" width="240" x="200" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="msg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="prompt com trechos&lt;br&gt;ID da conta mascarado" vertex="1">
+          <mxGeometry height="60" width="240" x="200" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="LlmReviewer.review()&lt;br&gt;LlmReview validado" vertex="1">
+          <mxGeometry height="60" width="240" x="200" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="q4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="falhou?" vertex="1">
+          <mxGeometry height="80" width="240" x="200" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="fb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;" value="mantém a regra do core&lt;br&gt;+ registro no audit_log" vertex="1">
+          <mxGeometry height="50" width="260" x="190" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="mg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" value="_merge_with_guardrail&lt;br&gt;maior severidade · LLM não&lt;br&gt;bloqueia sozinho" vertex="1">
+          <mxGeometry height="80" width="260" x="630" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="fin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;align=center;verticalAlign=middle;" value="veredito final → route_after_reflection" vertex="1">
+          <mxGeometry height="50" width="380" x="570" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="q1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" edge="1" parent="1" source="q1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="q2" value="sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" edge="1" parent="1" source="q2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="r1" value="sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g4" edge="1" parent="1" source="q2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="r2" value="não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g5" edge="1" parent="1" source="q1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="det" value="não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g6" edge="1" parent="1" source="det" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="q3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g7" edge="1" parent="1" source="q3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="nrv" value="não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g8" edge="1" parent="1" source="q3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="rag" value="sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g9" edge="1" parent="1" source="rag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="msg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g10" edge="1" parent="1" source="msg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="llm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g11" edge="1" parent="1" source="llm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="q4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g12" edge="1" parent="1" source="q4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="mg" value="não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g13" edge="1" parent="1" source="q4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="fb" value="sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g14" edge="1" parent="1" source="nrv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="fin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g15" edge="1" parent="1" source="mg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="fin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g16" edge="1" parent="1" source="fb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="fin" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p4" name="4 - RAG de políticas">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lix" value="INDEXAÇÃO  ·  PolicyRetriever.build()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f9ff;strokeColor=#6c8ebf;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="700" height="680" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="docs/politicas/*.md&lt;br&gt;4 documentos fictícios" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="110" width="540" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="split_policy_document&lt;br&gt;divide por seções &#39;## &#39;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="220" width="540" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="make_litellm_embedder&lt;br&gt;ollama/nomic-embed-text · 768 dimensões" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="330" width="540" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="ChromaDB · coleção &#39;politicas&#39;&lt;br&gt;cosseno · recriada a cada build()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="440" width="540" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="Falta: chamar build() na inicialização da aplicação" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center;verticalAlign=middle;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="580" width="540" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lcs" value="CONSULTA  ·  durante reflect_verdict" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fff5;strokeColor=#82b366;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="40" width="740" height="680" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="query = categoria + valor + rationale" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="900" y="110" width="580" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="embed(query) → vetor de 768 dimensões" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="900" y="220" width="580" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="Chroma.query(n_results=3) → distância cosseno" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="900" y="330" width="580" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="PolicyChunk(source, section, text, distance)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="900" y="440" width="580" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="&#39;[fonte — seção] texto&#39; → prompt do LLM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="900" y="550" width="580" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" value="Exemplo: &#39;eletrônicos R$ 5000, conta investigada&#39;&lt;br&gt;→ 02 §2.2 · 04 §4.2 · 03 §3.2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="900" y="640" width="580" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="h_a1a2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h_a2a3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="a2" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h_a3a4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="a3" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h_b1b2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b1" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h_b2b3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h_b3b4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h_b4b5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b4" target="b5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h_b5b6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b5" target="b6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p5" name="5 - Segurança, HITL, evals e observabilidade">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="g1" value="&lt;b&gt;Guardrails&lt;/b&gt;&lt;br&gt;• Regra do core-java é o piso: BLOCKED, UNDER_INVESTIGATION e 10x a média&lt;br&gt;• LLM só eleva severidade (ALLOW &amp;lt; ESCALATE_HITL &amp;lt; BLOCK_PREVENTIVE)&lt;br&gt;• LLM sozinho nunca dispara BLOCK_PREVENTIVE: vira ESCALATE_HITL&lt;br&gt;• Falha do LLM → regra do core + registro no audit_log&lt;br&gt;• Saída do modelo validada (action enum, risco entre 0 e 1)&lt;br&gt;• ID da conta mascarado no prompt (últimos 3 caracteres)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="740" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" value="&lt;b&gt;HITL: escalonamento humano&lt;/b&gt;&lt;br&gt;• human_review usa interrupt() em ESCALATE_HITL&lt;br&gt;• Também escala quando o bloqueio falha (block_error)&lt;br&gt;• Estado pausado no AsyncSqliteSaver (mlflow.db)&lt;br&gt;• Retomada prevista com Command(resume=decisão)&lt;br&gt;&lt;i&gt;Pendente: canal de decisão (UI ou API), SLA e fila de responsáveis&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="40" width="740" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" value="&lt;b&gt;Evals: MLflow evaluate&lt;/b&gt;&lt;br&gt;• 6 casos com IDs semeados no core-java real&lt;br&gt;• predict_fn executa o grafo completo (regra Java + RAG + LLM)&lt;br&gt;• Scorer faithfulness: juiz qwen3.5 via LiteLLM com think=False&lt;br&gt;• Resultados e traces no MLflow (run &#39;faithfulness-qwen3.5&#39;)&lt;br&gt;&lt;i&gt;Pendente: confirmar scores da execução ponta a ponta&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="370" width="740" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="g4" value="&lt;b&gt;Observabilidade e limites&lt;/b&gt;&lt;br&gt;• @mlflow.trace em todos os nós e no cliente MCP&lt;br&gt;• mlflow.litellm.autolog() registra as chamadas ao LLM&lt;br&gt;• Destino: mlflow.db (SQLite local)&lt;br&gt;• Limites de loop: max_iterations = 3 e recursion_limit = 25&lt;br&gt;• Testes isolados do MLflow real (tracking temporário)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#666666;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="370" width="740" height="290" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p6" name="6 - Sequência MCP (Python ↔ Java)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h0" value="CoreMcpClient&lt;br&gt;agent-runtime-python" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="220" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ll0" value="" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="100" as="sourcePoint" />
+            <mxPoint x="150" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h1" value="MCP SSE&lt;br&gt;core-java /sse" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="220" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ll1" value="" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="100" as="sourcePoint" />
+            <mxPoint x="510" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h2" value="AccountMcpTools&lt;br&gt;@Tool" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="220" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ll2" value="" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="100" as="sourcePoint" />
+            <mxPoint x="870" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h3" value="AccountGateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="40" width="220" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ll3" value="" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1230" y="100" as="sourcePoint" />
+            <mxPoint x="1230" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0" value="1. GET /sse (stream SSE)" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="150" as="sourcePoint" />
+            <mxPoint x="510" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" value="2. endpoint /mcp/message?sessionId=…" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="200" as="sourcePoint" />
+            <mxPoint x="150" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="3. POST initialize + initialized" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="250" as="sourcePoint" />
+            <mxPoint x="510" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="4. tools/call get_account_status" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="310" as="sourcePoint" />
+            <mxPoint x="510" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="5. despacha getAccountStatus" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="355" as="sourcePoint" />
+            <mxPoint x="870" y="355" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="6. gateway.getAccountStatus" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="400" as="sourcePoint" />
+            <mxPoint x="1230" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="7. ACTIVE / BLOCKED / ..." style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1230" y="445" as="sourcePoint" />
+            <mxPoint x="870" y="445" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="8. JSON via SSE" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="490" as="sourcePoint" />
+            <mxPoint x="510" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="9. CallToolResult → AccountStatus" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="535" as="sourcePoint" />
+            <mxPoint x="150" y="535" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="10. tools/call evaluate_transaction_fraud" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="600" as="sourcePoint" />
+            <mxPoint x="510" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="11. despacha → Use Case" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="645" as="sourcePoint" />
+            <mxPoint x="870" y="645" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="12. Use Case consulta gateway e aplica regra" style="endArrow=classic;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="690" as="sourcePoint" />
+            <mxPoint x="1230" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nt" value="Uma sessão SSE por chamada. Setas tracejadas são respostas. Passos 4 a 9 se repetem para get_account_history e para execute_preventive_block." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="745" width="1300" height="36" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p7" name="7 - Mapa de estudo">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="th1" value="Tópico do plano" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="480" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="th2" value="Onde está no projeto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="30" width="760" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="th3" value="Status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="30" width="180" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sec0" value="BÁSICO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#999999;fontSize=12;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="74" width="1420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="Modelos LLM, chatbot e agentes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="104" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w1" value="llm.py (LlmReviewer) dentro de workflow.py. Aqui o LLM apenas revisa um parecer; o fluxo é fixo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="104" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="Coberto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="104" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="Uso básico de Claude Code" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="148" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w2" value="CLAUDE.md, .claude/rules/ e a pasta specs/ usados no desenvolvimento" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="148" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="Coberto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="148" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="Uso de tools" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="192" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w3" value="@Tool no Java (AccountMcpTools) e execute_mcp_tools no grafo Python" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="192" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Coberto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="192" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="Uso de RAGs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="236" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w4" value="retrieval/policy_retriever.py com docs/politicas/ e ChromaDB" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="236" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="Coberto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="236" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="Uso de MCPs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w5" value="Servidor MCP em Java (SSE) e cliente em mcp_client.py" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="280" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="Coberto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="280" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sec6" value="INTERMEDIÁRIO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#999999;fontSize=12;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="324" width="1420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" value="Prompt, context e harness engineering" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="354" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w7" value="Base: prompts/ e CLAUDE.md. Opcional: skills e hooks" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="354" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="Parcial" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="354" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t8" value="Spec-driven development" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="398" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w8" value="specs/01-domain-and-mcp-contracts.md lido antes de cada módulo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="398" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" value="Coberto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="398" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t9" value="Harness completo (memory, rules, skills, hooks, agents, tools, MCPs, plugins)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="442" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w9" value="Base: rules e memory. Opcional: skills, hooks, subagents e plugins" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="442" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s9" value="Parcial" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="442" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t10" value="RAG: segmentação e recuperação avançadas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="486" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w10" value="Base: divisão por seção e busca por similaridade. Opcional: técnicas de refinamento" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="486" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s10" value="Parcial" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="486" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t11" value="Segurança e qualidade: evals, LLM as judge, guardrails" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w11" value="Base: guardrail, mascaramento e eval com juiz LLM. Opcional: eval de regressão" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="530" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" value="Parcial" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="530" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sec12" value="AVANÇADO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#999999;fontSize=12;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="574" width="1420" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t13" value="Loop engineering e graph engineering" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="604" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w13" value="StateGraph com ciclo de coleta limitado por contador" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="604" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s13" value="Coberto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="604" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t14" value="Padrões de agentic loops" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="648" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w14" value="Base: ciclo de coleta com limite. Opcional: o LLM escolhendo as tools" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="648" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s14" value="Parcial" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="648" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t15" value="Agentes avançados: dynamic workflows, loop, goal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="692" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w15" value="Ainda não há planejamento dinâmico nem objetivo declarado" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="692" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s15" value="Pendente" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="692" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t16" value="HITL: estratégias de escalonamento" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="736" width="480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="w16" value="Base: pausa com interrupt(). Falta a tela ou canal em que o analista decide" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="736" width="760" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s16" value="Parcial" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#666666;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="736" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="leg" value="Legenda: Coberto = já funciona no projeto e você pode estudar por ele. Parcial = a base está pronta e o restante é opcional. Pendente = ainda não foi feito." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="794" width="1420" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
