@@ -12,6 +12,7 @@ from agent_runtime.contracts import FraudAction, TransactionRequest
 from agent_runtime.graph_state import GraphState
 from agent_runtime.nodes import (
     analyze_transaction,
+    validate_input,
     execute_mcp_tools,
     execute_preventive_block,
     human_review,
@@ -31,6 +32,11 @@ def route_after_reflection(
     if state.verdict is not None and state.verdict.action is FraudAction.BLOCK_PREVENTIVE:
         return "execute_preventive_block"
     return END
+
+
+def route_after_validation(state: GraphState) -> Literal["analyze", "human_review"]:
+    """Entrada rejeitada pela validação segue direto para revisão humana."""
+    return "human_review" if state.verdict is not None else "analyze"
 
 
 def route_after_block(state: GraphState) -> Literal["human_review", "__end__"]:
@@ -53,13 +59,19 @@ def build_graph(checkpointer: BaseCheckpointSaver) -> Any:
     O ciclo é limitado por `GraphState.max_iterations` e por `recursion_limit` na execução.
     """
     graph = StateGraph(GraphState)
+    graph.add_node("validate_input", validate_input)
     graph.add_node("analyze", analyze_transaction)
     graph.add_node("execute_mcp_tools", execute_mcp_tools)
     graph.add_node("reflect_verdict", reflect_verdict)
     graph.add_node("execute_preventive_block", execute_preventive_block)
     graph.add_node("human_review", human_review)
 
-    graph.add_edge(START, "analyze")
+    graph.add_edge(START, "validate_input")
+    graph.add_conditional_edges(
+        "validate_input",
+        route_after_validation,
+        {"analyze": "analyze", "human_review": "human_review"},
+    )
     graph.add_edge("analyze", "execute_mcp_tools")
     graph.add_edge("execute_mcp_tools", "reflect_verdict")
     graph.add_conditional_edges(

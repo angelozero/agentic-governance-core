@@ -5,6 +5,7 @@ from langchain_core.runnables import RunnableConfig
 from langgraph.types import interrupt
 
 from agent_runtime.contracts import (
+    MERCHANT_CATEGORIES,
     AccountStatus,
     AccountTransaction,
     FraudAction,
@@ -27,6 +28,26 @@ def _mcp_client(config: RunnableConfig) -> Any:
     if client is None:
         raise MissingDependencyError("configurable.mcp_client é obrigatório")
     return client
+
+
+@mlflow.trace(name="node.validate_input", span_type="CHAIN")
+async def validate_input(state: GraphState, config: RunnableConfig) -> dict[str, Any]:
+    """Primeiro nó: valida a categoria contra a lista fechada, antes de qualquer tool ou LLM.
+
+    Categoria fora da lista não é ecoada no log nem no parecer (pode conter instruções maliciosas).
+    A transação vai para revisão humana, sem chegar ao prompt do LLM.
+    """
+    if state.request.merchant_category in MERCHANT_CATEGORIES:
+        return {"audit_log": [*state.audit_log, "validate: categoria aceita"]}
+    verdict = FraudAssessmentResult(
+        action=FraudAction.ESCALATE_HITL,
+        risk_score=0.9,
+        rationale="Categoria de estabelecimento fora da lista permitida; transação não avaliada automaticamente",
+    )
+    return {
+        "verdict": verdict,
+        "audit_log": [*state.audit_log, "validate: categoria rejeitada; LLM e tools não foram acionados"],
+    }
 
 
 @mlflow.trace(name="node.analyze", span_type="CHAIN")

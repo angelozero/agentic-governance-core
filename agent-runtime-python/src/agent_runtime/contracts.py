@@ -18,6 +18,19 @@ class AccountStatus(StrEnum):
     UNDER_INVESTIGATION = "UNDER_INVESTIGATION"
 
 
+# Lista fechada de categorias aceitas. Categoria fora da lista nunca chega ao prompt do LLM.
+MERCHANT_CATEGORIES: frozenset[str] = frozenset({
+    "MERCADO",
+    "FARMACIA",
+    "POSTO",
+    "TRANSPORTE_URBANO",
+    "ELETRONICOS",
+    "JOALHERIA",
+    "CRIPTOATIVOS",
+    "REMESSA_INTERNACIONAL",
+})
+
+
 class TransactionRequest(BaseModel):
     model_config = ConfigDict(strict=True, frozen=True)
 
